@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SSO Claims Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <div class="brand">
+        <svg viewBox="0 0 36 36" width="35" height="35" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#364de6"/>
+          <path d="M8 13h19l-5-5M28 23H9l5 5" stroke="white" stroke-width="2.7"/>
+        </svg>
+        SSO Claims Lab
+      </div>
+      <span class="protocol">SAML 2.0</span>
+      <div class="actions">
+        <button id="run">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 2 2 4-4M12 6h9M3 13l2 2 4-4M12 13h9M12 20h9M4 20h3"/></svg>
+          Run tests
+        </button>
+        <button id="export" class="primary" aria-label="Export JSON">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+          <span>Export JSON</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>Enable JavaScript in this browser to run the local lab.</noscript>
+    <div class="intro">
+      <div>
+        <div class="eyebrow" id="number"></div>
+        <h1 id="title"></h1>
+        <p id="story"></p>
+      </div>
+      <div class="pick">
+        <select id="cases" aria-label="Choose a case"></select>
+      </div>
+    </div>
+
+    <section class="flow" aria-label="Simulated sign-in">
+      <div class="stage">
+        <div class="avatar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg>
+        </div>
+        <div><div class="eyebrow">Directory user</div><strong>Nia Patel</strong><span class="sub">U-1042</span></div>
+      </div>
+      <div class="connector" aria-hidden="true"></div>
+      <div class="stage">
+        <div class="avatar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v5c0 6 5 9 9 11 4-2 9-5 9-11V6zM8 12l3 3 5-6"/></svg>
+        </div>
+        <div><div class="eyebrow">Identity provider</div><strong>Atlas ID</strong><span class="sub ok">Authenticated</span></div>
+      </div>
+      <div class="connector" aria-hidden="true"></div>
+      <div class="stage">
+        <div class="avatar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        </div>
+        <div><div class="eyebrow">Application · UAT</div><strong>Harbor Reports</strong><span class="sub" id="outcome"></span></div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Field mappings">
+      <div class="heading">
+        <h2>Field mappings</h2>
+        <span id="count" role="status"></span>
+        <button id="reset">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>
+          Reset<span class="wide"> case</span>
+        </button>
+      </div>
+      <table aria-label="Compare sent and expected values">
+        <thead><tr><th scope="col">SAML field</th><th scope="col">Source mapping</th><th scope="col">Sent value</th><th scope="col">App expects</th><th scope="col">Result</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="coach" aria-live="polite">
+        <div><h3 id="diagnosis"></h3><p id="advice"></p></div>
+        <button id="help"></button>
+      </div>
+    </section>
+    <footer>
+      <span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6m-5 0v7L4 19q-1 3 2 3h12q3 0 2-3L14 9V2M8 14h8"/></svg>
+        Fictional data only
+      </span>
+      <span>Mapping simulation · No live sign-in or token validation</span>
+    </footer>
+  </main>
+
+  <template id="row">
+    <tr>
+      <th scope="row"></th>
+      <td class="source"><div class="pick"><select></select></div></td>
+      <td class="sent" data-label="Sent value"></td>
+      <td class="expected" data-label="App expects"></td>
+      <td class="result"><span></span></td>
+    </tr>
+  </template>
+
+  <dialog id="testDialog" aria-labelledby="testTitle">
+    <form method="dialog">
+      <div class="heading">
+        <h2 id="testTitle">Mapping tests</h2>
+        <button aria-label="Close tests">Close</button>
+      </div>
+    </form>
+    <p id="summary"></p>
+    <ul id="tests"></ul>
+  </dialog>
+
+  <script src="cases.js"></script>
+  <script src="mapping.js"></script>
+  <script src="tests.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
