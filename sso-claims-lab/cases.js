@@ -16,6 +16,11 @@ const lab = {
       title: "Role mismatch",
       story: "Harbor Reports expects an assigned role. The identity provider sends Nia’s team instead.",
       overrides: { role: "user.team" }
+    },
+    {
+      title: "NameID mismatch",
+      story: "Nia signs in, but Harbor looks up accounts by directory ID. The provider sends her login name.",
+      overrides: { NameID: "user.login" }
     }
   ],
 

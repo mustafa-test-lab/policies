@@ -20,6 +20,7 @@ In **Missing email**, Atlas ID has authenticated Nia Patel. Harbor Reports needs
 | Missing email | No email attribute | `nia@example.org` |
 | Wrong audience | `urn:harbor:qa` | `urn:harbor:uat` |
 | Role mismatch | `Analytics`, the directory team | `Viewer`, the assigned app role |
+| NameID mismatch | `npatel`, the login name | `U-1042`, the directory ID |
 
 The examples distinguish the SAML subject identifier (`NameID`), attributes (`email`, `role`) and intended audience (`Audience`). These exact names and expected values are choices for this fictional app. [Microsoft’s overview of SAML claims](https://learn.microsoft.com/en-us/entra/identity-platform/saml-claims-customization) describes how applications can differ.
 

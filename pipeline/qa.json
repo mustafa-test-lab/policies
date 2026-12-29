@@ -1,0 +1,7 @@
+{
+  "environment": "qa",
+  "audience": "urn:harbor:qa",
+  "email": "user.mail",
+  "NameID": "user.id",
+  "role": "user.role"
+}

@@ -1,0 +1,62 @@
+name: Identity portfolio
+on:
+  push:
+    branches: [main, 'feature/**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      live_lab:
+        description: Also exercise both protocols in an ephemeral local Keycloak container
+        required: false
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      TARGET: ${{ github.ref == 'refs/heads/main' && 'uat' || 'qa' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Check the PowerShell local plan
+        shell: pwsh
+        run: |
+          $plan = & ./onboarding/Invoke-Onboarding.ps1 -Mode Plan
+          if ($plan.changes -ne 3) { throw 'Unexpected starter plan' }
+          & ./onboarding/New-DisabledLabHire.ps1 -TestTenantId '00000000-0000-0000-0000-000000000000' -TestDomain 'example.onmicrosoft.com' -WhatIf
+          $first = & ./onboarding/Invoke-Onboarding.ps1 -Mode ApplyLocal
+          $again = & ./onboarding/Invoke-Onboarding.ps1 -Mode ApplyLocal
+          if ($first.changes -ne 3 -or $again.changes -ne 0) { throw 'Repeat apply changed access' }
+      - name: Run offline checks, deploy locally, verify and rehearse rollback
+        run: |
+          node pipeline/deploy.cjs deploy "$TARGET"
+          node pipeline/deploy.cjs deploy "$TARGET"
+          node pipeline/deploy.cjs rollback "$TARGET"
+          node pipeline/deploy.cjs verify "$TARGET"
+          mkdir -p published
+          cp ".lab-out/$TARGET/current/"{index.html,policy.json,manifest.json} published/
+      - name: Open the release in Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" --no-audit --no-fund --ignore-scripts playwright@1.66.1
+          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install chromium
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node tools/chrome.cjs
+      - name: Exercise the optional live local realm
+        if: github.event_name == 'workflow_dispatch' && inputs.live_lab
+        run: |
+          npm --prefix federation/live install --ignore-scripts --no-audit --no-fund
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node tools/live-check.cjs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: identity-${{ env.TARGET }}-${{ github.run_id }}
+          path: published/
+          if-no-files-found: error
+          retention-days: 7

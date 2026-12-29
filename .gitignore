@@ -1,0 +1,12 @@
+.DS_Store
+
+.env
+.env.*
+*.pem
+*.key
+*.p12
+node_modules/
+.lab-out/
+.private-lab/
+sso-case-*.json
+lab-export-*.json

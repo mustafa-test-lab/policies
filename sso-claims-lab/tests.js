@@ -17,6 +17,9 @@ function runTests(data, engine) {
   check("Multiple issues are reported together", issues(compare({ email: "", role: "user.team" })).length === 2);
   check("An unknown source is missing", resultFor(compare({ email: "user.absent" }), "email") === "Missing");
 
+  check("A login name fails the directory ID comparison",
+    resultFor(compare({ NameID: "user.login" }), "NameID") === "Mismatch");
+
   const sample = { ...data, sources: { ...data.sources, "user.mail": "   ", "user.role": "viewer" } };
   const edgeCases = engine.compareFields(sample, baseline);
   check("A blank directory value is missing", resultFor(edgeCases, "email") === "Missing");
@@ -36,7 +39,8 @@ function runTests(data, engine) {
   return results;
 }
 
-if (typeof module !== "undefined") {
+if (typeof module !== "undefined") module.exports = runTests;
+if (typeof module !== "undefined" && require.main === module) {
   const results = runTests(require("./cases.js"), require("./mapping.js"));
   for (const test of results) console.log(test.passed ? "PASS" : "FAIL", test.name);
   if (results.some(test => !test.passed)) process.exitCode = 1;
