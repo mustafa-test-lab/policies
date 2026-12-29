@@ -1,0 +1,23 @@
+{
+  "realm":"harbor","enabled":true,"sslRequired":"none",
+  "registrationAllowed":false,"loginWithEmailAllowed":false,
+  "users":[{"username":"nia","firstName":"Nia","lastName":"Patel",
+    "enabled":true,"emailVerified":true,"email":"nia@example.org",
+    "credentials":[{"type":"password","value":"${LAB_DEMO_PASSWORD}","temporary":false}]}],
+  "clients":[
+    {"clientId":"harbor-web","protocol":"openid-connect","enabled":true,
+      "publicClient":true,"standardFlowEnabled":true,"implicitFlowEnabled":false,
+      "directAccessGrantsEnabled":false,"serviceAccountsEnabled":false,
+      "redirectUris":["http://127.0.0.1:4385/return/oidc"],
+      "attributes":{"pkce.code.challenge.method":"S256"},
+      "defaultClientScopes":["profile","email"]},
+    {"clientId":"urn:harbor:reports","protocol":"saml","enabled":true,
+      "redirectUris":["http://127.0.0.1:4385/return/saml"],
+      "baseUrl":"http://127.0.0.1:4385/","adminUrl":"http://127.0.0.1:4385/return/saml",
+      "attributes":{"saml.assertion.consumer.url.post":"http://127.0.0.1:4385/return/saml",
+        "saml.force.post.binding":"true","saml.server.signature":"true",
+        "saml.assertion.signature":"true","saml.client.signature":"false",
+        "saml.authnstatement":"true","saml.signature.algorithm":"RSA_SHA256",
+        "saml_name_id_format":"email","saml_force_name_id_format":"true"}}
+  ]
+}

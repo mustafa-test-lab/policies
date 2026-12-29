@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Identity engineering · Mustafa Baig</title>
+  <link href="site/style.css" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#home" aria-label="Identity Lab home">
+        <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+          <rect width="40" height="40" rx="11" fill="#2845c7"/>
+          <path d="M9 26V15l10-6 11 6v11l-10 6-6-4V17l6-3 5 3v6l-5 3-2-1" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="white" stroke-width="2.4"/>
+          <circle cx="9" cy="27" r="2.5" fill="#9bf8d6"/>
+        </svg>
+        Identity Lab
+      </a>
+      <span class="author">Mustafa Baig</span>
+      <button type="button" id="verify">Run all tests</button>
+    </div>
+  </header>
+  <div class="wrap layout">
+    <aside>
+      <nav aria-label="Projects" id="nav"></nav>
+      <div class="local"><span class="dot"></span> Offline workspace
+        <p>Fictional accounts. Changes stay in this tab until you reload.</p></div>
+    </aside>
+    <main id="main" tabindex="-1"><noscript>Please enable JavaScript to use these local projects.</noscript></main>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialogHeading">
+    <div class="spread"><h2 id="dialogHeading">Test results</h2><form method="dialog"><button>Close</button></form></div>
+    <section id="results"></section>
+  </dialog>
+  <script src="sso-claims-lab/cases.js"></script>
+  <script src="sso-claims-lab/mapping.js"></script>
+  <script src="sso-claims-lab/tests.js"></script>
+  <script src="onboarding/engine.js"></script>
+  <script src="access-portal/engine.js"></script>
+  <script src="federation/engine.js"></script>
+  <script src="pipeline/engine.js"></script>
+  <script src="site/checks.js"></script>
+  <script src="site/app.js"></script>
+  <script src="site/events.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+63 shared checks passed
+PASS The five offline views respond to changes and resets
+PASS Dry-run does not write a ledger
+PASS Two local applies do not duplicate a hire
+PASS Both local runs have audit records
+PASS Portal requires a session
+PASS Role invitations are one use
+PASS The analyst sees only their own requests
+PASS Client role fields cannot grant access
+PASS Request origin is checked
+PASS The assigned manager can approve
+PASS A manager cannot read the audit log
+PASS The auditor can see both decisions
+PASS The realm fixes both client return addresses
+PASS OIDC callback refuses mismatched state
+PASS OIDC callback consumes the saved flow
+PASS SAML callback refuses mismatched relay state
+PASS SAML callback consumes the saved flow
+PASS Cross-environment input leaves the release untouched
+PASS A new deployment has a separate snapshot
+PASS Rollback returns to the first snapshot
+PASS A changed snapshot cannot replace the current one
+PASS The QA profile deploys in its own directory
+PASS The deployed site passes the same interface checks
+PASS · 63 shared checks + 23 integration checks = 86

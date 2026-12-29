@@ -1,0 +1,12 @@
+name: harbor-identity-lab
+services:
+  identity:
+    image: quay.io/keycloak/keycloak:26.8.4
+    command: ["start-dev","--import-realm","--http-port=8180"]
+    environment:
+      KC_HOSTNAME: "http://127.0.0.1:8180"
+      LAB_DEMO_PASSWORD: "${LAB_DEMO_PASSWORD:?Run npm start to generate a temporary password}"
+    ports:
+      - "127.0.0.1:8180:8180"
+    volumes:
+      - "./harbor-realm.json:/opt/keycloak/data/import/harbor-realm.json:ro"
